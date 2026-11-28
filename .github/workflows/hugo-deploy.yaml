@@ -3,6 +3,8 @@ name: Hugo Deploy
 on:
   workflow_dispatch:
   push:
+    branches:
+      - master
 
 jobs:
   build:
@@ -10,13 +12,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 🛒 Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           submodules: recursive
 
       - name: ✨ Setup Hugo
         env:
-          HUGO_VERSION: 0.148.2
+          HUGO_VERSION: 0.166.0
         run: |
           mkdir ~/hugo
           cd ~/hugo
